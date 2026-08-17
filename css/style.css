@@ -1,0 +1,105 @@
+@import "tailwindcss";
+.loading {
+  display: none;
+}
+.app-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+.app-loading-overlay.opacity-0 {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.app-loading-overlay.hidden {
+  display: none;
+}
+
+.loading-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #56c7d4, #39b7c7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 30px rgba(56, 189, 200, 0.15);
+}
+
+.loading-logo i {
+  color: white;
+  font-size: 58px;
+}
+
+.loading-content h1 {
+  margin: 0 0 14px;
+  font-size: 42px;
+  font-weight: 700;
+  color: #28558a;
+  letter-spacing: -1px;
+}
+
+.loading-content p {
+  margin: 0;
+  font-size: 20px;
+  color: #a7c0d8;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 7px;
+  margin-top: 28px;
+}
+
+.loading-dots span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #31b8c8;
+  animation: loadingDot 1.4s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes loadingDot {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
